@@ -1,0 +1,98 @@
+<!-- ROBÔ AVANÇADO COM LINK CORRETO E WHATSAPP -->
+<div id="chatbot" style="position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#fde047;border-radius:50%;box-shadow:0 10px 25px rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:9999;font-size:1.8rem;">
+  💬
+</div>
+
+<div id="chat-window" style="position:fixed;bottom:95px;right:25px;width:350px;height:450px;background:#1e293b;border-radius:15px;box-shadow:0 20px 50px rgba(0,0,0,0.4);display:none;flex-direction:column;overflow:hidden;z-index:9999;">
+  <div style="background:#2563eb;padding:15px;color:#fff;font-weight:600;">Atendimento</div>
+  <div id="chat-messages" style="flex:1;padding:15px;overflow-y:auto;font-size:0.95rem;color:#fff;"></div>
+  <div id="chat-options" style="padding:10px;display:flex;flex-direction:column;gap:10px;"></div>
+</div>
+
+<script>
+const chatbot = document.getElementById('chatbot');
+const chatWindow = document.getElementById('chat-window');
+const chatMessages = document.getElementById('chat-messages');
+const chatOptions = document.getElementById('chat-options');
+
+let chatStep = 0;
+
+// Abrir/fechar chat
+chatbot.addEventListener('click', () => {
+  chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+  if(chatStep === 0){
+    iniciarChat();
+  }
+});
+
+// Adicionar mensagem
+function addMensagem(texto, tipo='bot'){
+  const p = document.createElement('p');
+  p.textContent = texto;
+  p.style.marginBottom = '10px';
+  p.style.fontWeight = tipo==='bot'?'600':'400';
+  chatMessages.appendChild(p);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Adicionar opções de resposta
+function addOpcoes(opcoes){
+  chatOptions.innerHTML = '';
+  opcoes.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.textContent = opt.text;
+    btn.style.padding = '10px';
+    btn.style.borderRadius = '8px';
+    btn.style.border = 'none';
+    btn.style.cursor = 'pointer';
+    btn.style.fontWeight = '600';
+    btn.style.background = '#fde047';
+    btn.style.color = '#0f172a';
+    btn.addEventListener('click', ()=>{
+      addMensagem(opt.text, 'user');
+      chatOptions.innerHTML = '';
+      setTimeout(opt.callback, 500);
+    });
+    chatOptions.appendChild(btn);
+  });
+}
+
+// Início do chat
+function iniciarChat(){
+  addMensagem("Olá! 👋 Eu sou seu assistente virtual. Posso te ajudar?");
+  setTimeout(()=> {
+    addOpcoes([
+      {text:"Quero comprar agora", callback: comprarAgora},
+      {text:"Preciso de mais informações", callback: maisInfo},
+      {text:"Falar no WhatsApp", callback: abrirWhatsApp}
+    ]);
+  },1000);
+}
+
+// Funções de respostas automáticas
+function comprarAgora(){
+  addMensagem("Perfeito! Você será direcionado para a compra segura por apenas R$39,90!");
+  setTimeout(()=> {
+    window.open('https://pay.kiwify.com.br/tiFaLSR','_blank'); // LINK ATUALIZADO
+    iniciarChat();
+  },1000);
+}
+
+function maisInfo(){
+  addMensagem("Claro! Nosso acesso completo inclui: Conteúdo Premium, Atualizações e Suporte completo.");
+  setTimeout(()=> {
+    addOpcoes([
+      {text:"Quero comprar agora", callback: comprarAgora},
+      {text:"Falar no WhatsApp", callback: abrirWhatsApp}
+    ]);
+  },1000);
+}
+
+function abrirWhatsApp(){
+  addMensagem("Ótimo! Clique abaixo para falar comigo no WhatsApp.");
+  setTimeout(()=> {
+    window.open('https://wa.me/5527996445487','_blank'); // NÚMERO ATUALIZADO
+    iniciarChat();
+  },500);
+}
+</script>
